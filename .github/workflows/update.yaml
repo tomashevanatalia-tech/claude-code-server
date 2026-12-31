@@ -11,6 +11,9 @@ on:
 
 jobs:
   update:
+    # This job opens a PR against coder/code-server with a maintainer token.
+    # Forks have neither the token nor a reason to, so it can only fail there.
+    if: github.repository == 'coder/code-server'
     runs-on: ubuntu-latest
     env:
       TAG: ${{ inputs.version }}
