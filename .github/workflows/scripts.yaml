@@ -7,12 +7,14 @@ on:
     paths:
       - "**.sh"
       - "**.bats"
+      - ".github/workflows/**"
   pull_request:
     branches:
       - main
     paths:
       - "**.sh"
       - "**.bats"
+      - ".github/workflows/**"
 
 permissions:
   actions: none
