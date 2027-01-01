@@ -6,7 +6,7 @@ on:
       version:
         type: string
         required: true
-  pull_request_target:
+  pull_request:
     types:
       - closed
     branches:
@@ -16,11 +16,10 @@ permissions:
   contents: write # For creating releases.
   discussions: write #  For creating a discussion.
 
-# Cancel in-progress runs for pull requests when developers push
-# additional changes
+# Never cancel a release: a second merged update PR must not kill the first.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   package-linux:
@@ -28,7 +27,7 @@ jobs:
     runs-on: ubuntu-22.04
     if: >-
       (github.event_name == 'workflow_dispatch') ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.merged == true && startsWith(github.head_ref, 'update/'))
+      (github.event_name == 'pull_request' && github.event.pull_request.merged == true && startsWith(github.head_ref, 'update/'))
 
     strategy:
       matrix:
@@ -136,7 +135,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     if: >-
       (github.event_name == 'workflow_dispatch') ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.merged == true && startsWith(github.head_ref, 'update/'))
+      (github.event_name == 'pull_request' && github.event.pull_request.merged == true && startsWith(github.head_ref, 'update/'))
     strategy:
       matrix:
         include:
